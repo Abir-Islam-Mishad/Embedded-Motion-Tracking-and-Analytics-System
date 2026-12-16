@@ -51,7 +51,7 @@ The code uses fixed-size storage instead of dynamic memory allocation to conserv
 
 1. Install [Arduino IDE](https://www.arduino.cc/en/software).
 2. Download or clone this repository. If downloading a ZIP, extract it first.
-3. Open `PhysicsBallNano/PhysicsBallNano.ino` in Arduino IDE. Keep the sketch inside its matching `PhysicsBallNano` folder.
+3. Open `Code/main.ino` in Arduino IDE. Keep the sketch inside its matching `main` folder.
 4. In Boards Manager, install **Arduino AVR Boards** if it is not already installed.
 5. In Library Manager, search for and install **U8g2** by olikraus. `Wire.h` and the other standard headers are included with the AVR environment; no separate MPU6050 library is required.
 6. Connect the Arduino Nano to the computer using a USB data cable.
