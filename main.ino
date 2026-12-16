@@ -1,41 +1,30 @@
-/*
-  Embedded Motion Tracking and Analytics System
-  CS1121 - Abir Islam Mishad and Farhadul Islam Shanto
-  Arduino Nano (ATmega328P), MPU6050, SSD1306 128x64 I2C
-  Library: U8g2 (install through Arduino Library Manager)
-  Serial Monitor: 115200 baud, Newline
-
-  Motion estimates are IMU dead reckoning, not ground-truth velocity.
-  Keep the ball still during calibration. Use short experiments.
-*/
 #include <Wire.h>
 #include <U8g2lib.h>
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
 
-const uint8_t MPU_ADDRESS = 0x68; // 0x69 if AD0 is high
-const uint8_t OLED_ADDRESS = 0x3C; // change to 0x3D if necessary
+const uint8_t MPU_ADDRESS = 0x68; 
+const uint8_t OLED_ADDRESS = 0x3C; 
 const uint8_t BUTTON_PIN = 2;
 const uint8_t CAPACITY = 48;
 const uint8_t NONE = 255;
 const uint8_t SESSION_CAPACITY = 4;
 const uint8_t UNDO_CAPACITY = 6;
-const uint16_t READ_INTERVAL = 25;   // target milliseconds
-const uint16_t STORE_INTERVAL = 400; // approximately 19 s maximum
+const uint16_t READ_INTERVAL = 25;  
+const uint16_t STORE_INTERVAL = 400; 
 const float G = 9.80665f;
 
-// Page-buffer mode: 128 display-buffer bytes instead of 1024.
+
 U8G2_SSD1306_128X64_NONAME_1_HW_I2C oled(U8G2_R0, U8X8_PIN_NONE);
-// For a SH1106 display, replace the line above with:
-// U8G2_SH1106_128X64_NONAME_1_HW_I2C oled(U8G2_R0, U8X8_PIN_NONE);
+
 
 struct Vec3 { float x, y, z; };
 struct Measurement {
   uint16_t timeMs;
-  uint16_t speed;       // cm/s
-  uint16_t acceleration; // cm/s^2 (magnitude)
-  uint8_t next;         // linked-list index, NONE = null
+  uint16_t speed;       
+  uint16_t acceleration; 
+  uint8_t next;        
 };
 struct Session {
   uint16_t id, timeMs, minV, maxV, maxA, avgA;
@@ -46,7 +35,7 @@ struct UndoAction { bool wasEnqueue; Session item; };
 enum Screen { READY, CALIBRATING, MEASURING, RESULTS, GRAPH, ERROR_SCREEN };
 Screen screen = READY;
 
-// Explicit declarations also avoid Arduino's auto-prototype issues.
+
 Vec3 add(Vec3 a, Vec3 b);
 Vec3 sub(Vec3 a, Vec3 b);
 Vec3 scale(Vec3 a, float k);
