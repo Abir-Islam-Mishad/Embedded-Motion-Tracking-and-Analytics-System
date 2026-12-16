@@ -123,11 +123,10 @@ Example readings from the photographed results screen:
 
 ## Team members and contributions
 
-- **Abir Islam Mishad** — Hardware integration, motion measurements, prototype development, and hardware testing.
-- **Farhadul Islam Shanto** — Data structures and algorithms, data processing, session management, and software testing.
-- **Shared work** — Project planning, system integration, debugging, testing, and documentation.
+- **Abir Islam Mishad** — Hardware integration, motion measurements, prototype development,software testing and hardware testing.
+- **Farhadul Islam Shanto** — Data structures and algorithms, data processing and session management.
+- **Shared work** — Documentation.
 
-*The individual contribution descriptions are proposed and should be confirmed by both team members before submission.*
 
 ## Project files
 
