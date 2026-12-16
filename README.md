@@ -132,8 +132,8 @@ Example readings from the photographed results screen:
 ## Project files
 
 ```text
-PhysicsBallNano/
-  PhysicsBallNano.ino
+Code/
+  main.ino
 images/
   ready.webp
   measuring.webp
